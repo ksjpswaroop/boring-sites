@@ -5,12 +5,11 @@
  */
 export interface Props {
   siteName: string;
-  siteUrl: string;
-  contactEmail: string;
+  contactUrl?: string;
   customDataCollection?: string; // e.g. "We do not log visitor IPs."
 }
 
-const { siteName, siteUrl, contactEmail, customDataCollection } = Astro.props;
+const { siteName, contactUrl = 'https://github.com/ksjpswaroop/boring-sites/issues', customDataCollection } = Astro.props;
 const lastUpdated = '2026-08-18';
 ---
 <article class="container-prose py-12">
@@ -19,15 +18,15 @@ const lastUpdated = '2026-08-18';
 
   <div class="prose mt-8 dark:prose-invert">
     <h2>Who we are</h2>
-    <p>{siteName} is a small utility website operated as part of the boring-sites portfolio. You can reach us at <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p>
+    <p>{siteName} is a small utility website operated as part of the boring-sites portfolio. You can reach us via <a href={contactUrl}>GitHub issues</a>.</p>
 
     <h2>What we collect</h2>
-    <p>By default, we collect nothing. This site uses <strong>cookieless analytics</strong> (Plausible) that does not set cookies, does not store IP addresses, and does not track you across sites.</p>
+    <p>By default, we collect nothing. When analytics is enabled for this site, it is <strong>cookieless</strong> (Vercel Web Analytics, and Plausible if configured) and counts visits in aggregate without tracking you across sites.</p>
     {customDataCollection && <p>{customDataCollection}</p>}
 
     <h2>Third parties</h2>
-    <p>We use Google AdSense to display ads. AdSense may set cookies for ad personalization. You can opt out of personalized ads at <a href="https://www.google.com/settings/ads">Google Ads Settings</a>.</p>
-    <p>We use Plausible Analytics. Plausible does not collect personal data. See <a href="https://plausible.io/data-policy">Plausible's data policy</a>.</p>
+    <p>No ads are shown today. Ads may be shown in future; if an ad network such as Google AdSense is added, this policy will be updated first and its cookies disclosed here.</p>
+    <p>When Plausible Analytics is configured for this site, it does not collect personal data. See <a href="https://plausible.io/data-policy">Plausible's data policy</a>.</p>
 
     <h2>Your rights</h2>
     <p>If you are in the EU/UK, you have the right to access, correct, or delete any personal data we hold about you. Since we collect essentially nothing, there's usually nothing to delete. But you can still ask.</p>
@@ -40,6 +39,6 @@ const lastUpdated = '2026-08-18';
     <p>If we change this policy, we'll update the date at the top. Material changes will be noted on the home page.</p>
 
     <h2>Contact</h2>
-    <p>Questions? Email us at <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p>
+    <p>Questions? Open an issue at <a href={contactUrl}>GitHub issues</a>.</p>
   </div>
 </article>

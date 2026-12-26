@@ -1,5 +1,6 @@
 ---
 import LexJoltLayout from '../layouts/LexJoltLayout.astro';
+import { brand } from '../config/brand';
 import AnagramRush from '../components/AnagramRush.astro';
 
 const description = 'Play Anagram Rush, a 90-second free word game. Start a round, build words from the rack, and review missed words when time is up.';
@@ -11,7 +12,7 @@ const description = 'Play Anagram Rush, a 90-second free word game. Start a roun
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     name: 'Anagram Rush',
-    url: 'https://lexjolt.com/anagram-rush',
+    url: `${brand.origin}/anagram-rush`,
     description,
     applicationCategory: 'GameApplication',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },

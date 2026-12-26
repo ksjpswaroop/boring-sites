@@ -5,7 +5,7 @@ import Disclaimer from '../components/Disclaimer.astro';
 
 const siteName = 'Sleep Calculator';
 const description = 'Free sleep cycle calculator: find the best bedtime or wake time based on 90-minute sleep cycles. Set an alarm with one tap. PWA-installable.';
-const url = 'https://sleepcalculator.example.com';
+const url = (Astro.site?.toString() ?? 'https://boring-sites-sleep-calculator.vercel.app/').replace(/\/$/, '');
 
 // Pre-render a few "wake up at X" pages for SEO long-tail
 const wakeTimes = ['06:00', '06:30', '07:00', '07:30', '08:00', '08:30', '09:00'];
@@ -101,11 +101,11 @@ const wakeTimes = ['06:00', '06:30', '07:00', '07:30', '08:00', '08:30', '09:00'
     <div class="container-prose text-center">
       <h2 class="text-2xl font-bold">More from the boring-sites portfolio</h2>
       <div class="mt-6 flex flex-wrap justify-center gap-3 text-sm">
-        <a href="https://wordunscrambler.example.com" class="btn btn-secondary">🔤 Word Unscrambler</a>
-        <a href="https://whatismyip.example.com" class="btn btn-secondary">🌐 What Is My IP</a>
-        <a href="https://calculator.example.com" class="btn btn-secondary">🧮 Calculators</a>
-        <a href="https://phonenumbergen.example.com" class="btn btn-secondary">📞 Phone Number Generator</a>
-        <a href="https://dragonbornnames.example.com" class="btn btn-secondary">🐉 Dragonborn Names</a>
+        <a href="https://boring-sites-wordunscrambler.vercel.app" class="btn btn-secondary">🔤 Word Unscrambler</a>
+        <a href="https://boring-sites-whatismyip.vercel.app" class="btn btn-secondary">🌐 What Is My IP</a>
+        <a href="https://boring-sites-calculator-collection.vercel.app" class="btn btn-secondary">🧮 Calculators</a>
+        <a href="https://boring-sites-phone-number-generator.vercel.app" class="btn btn-secondary">📞 Phone Number Generator</a>
+        <a href="https://boring-sites-dragonborn.vercel.app" class="btn btn-secondary">🐉 Dragonborn Names</a>
       </div>
     </div>
   </section>

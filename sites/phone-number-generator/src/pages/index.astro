@@ -4,7 +4,7 @@ import Generator from '../components/Generator.astro';
 
 const siteName = 'Phone Number Generator';
 const description = 'Free random phone number generator. Pick a country, get valid-FORMAT numbers for testing, screenshots, and design mocks. NOT real, NOT for fraud.';
-const url = 'https://phonenumbergen.example.com';
+const url = (Astro.site?.toString() ?? 'https://boring-sites-phone-number-generator.vercel.app/').replace(/\/$/, '');
 
 const countries = [
   { slug: 'us', name: 'United States', flag: '🇺🇸' },
@@ -90,11 +90,11 @@ const countries = [
     <div class="container-prose text-center">
       <h2 class="text-2xl font-bold">More from the boring-sites portfolio</h2>
       <div class="mt-6 flex flex-wrap justify-center gap-3 text-sm">
-        <a href="https://wordunscrambler.example.com" class="btn btn-secondary">🔤 Word Unscrambler</a>
-        <a href="https://sleepcalculator.example.com" class="btn btn-secondary">😴 Sleep Calculator</a>
-        <a href="https://whatismyip.example.com" class="btn btn-secondary">🌐 What Is My IP</a>
-        <a href="https://calculator.example.com" class="btn btn-secondary">🧮 Calculators</a>
-        <a href="https://dragonbornnames.example.com" class="btn btn-secondary">🐉 Dragonborn Names</a>
+        <a href="https://boring-sites-wordunscrambler.vercel.app" class="btn btn-secondary">🔤 Word Unscrambler</a>
+        <a href="https://boring-sites-sleep-calculator.vercel.app" class="btn btn-secondary">😴 Sleep Calculator</a>
+        <a href="https://boring-sites-whatismyip.vercel.app" class="btn btn-secondary">🌐 What Is My IP</a>
+        <a href="https://boring-sites-calculator-collection.vercel.app" class="btn btn-secondary">🧮 Calculators</a>
+        <a href="https://boring-sites-dragonborn.vercel.app" class="btn btn-secondary">🐉 Dragonborn Names</a>
       </div>
     </div>
   </section>

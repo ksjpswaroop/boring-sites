@@ -1,5 +1,6 @@
 ---
 import LexJoltLayout from '../layouts/LexJoltLayout.astro';
+import { brand } from '../config/brand';
 import WordFinder from '../components/WordFinder.astro';
 
 const description = 'Enter the letters you have and find every valid word you can make. Filter by length, required letters, score, and exact anagrams.';
@@ -11,7 +12,7 @@ const description = 'Enter the letters you have and find every valid word you ca
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     name: 'Word Finder',
-    url: 'https://lexjolt.com/word-finder',
+    url: `${brand.origin}/word-finder`,
     description,
     applicationCategory: 'UtilityApplication',
     operatingSystem: 'Any',

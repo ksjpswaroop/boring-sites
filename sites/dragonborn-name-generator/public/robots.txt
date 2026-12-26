@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dragonbornnames.example.com/sitemap-index.xml
+Sitemap: https://boring-sites-dragonborn.vercel.app/sitemap-index.xml

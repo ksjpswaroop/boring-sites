@@ -21,7 +21,7 @@ const pools = {
 
 const siteName = 'Dragonborn Names';
 const description = 'Free Dragonborn name generator for D&D 5e, Skyrim, and Pathfinder. Pick a race and gender, get 10 names. Hand-curated, original, transformative.';
-const url = 'https://dragonbornnames.example.com';
+const url = (Astro.site?.toString() ?? 'https://boring-sites-dragonborn.vercel.app/').replace(/\/$/, '');
 ---
 <Layout
   title="Dragonborn Name Generator — 10 Names at a Time"
@@ -119,11 +119,11 @@ const url = 'https://dragonbornnames.example.com';
         Small, fast, useful tools. No login. No fluff.
       </p>
       <div class="mt-6 flex flex-wrap justify-center gap-3 text-sm">
-        <a href="https://wordunscrambler.example.com" class="btn btn-secondary">🔤 Word Unscrambler</a>
-        <a href="https://sleepcalculator.example.com" class="btn btn-secondary">😴 Sleep Calculator</a>
-        <a href="https://whatismyip.example.com" class="btn btn-secondary">🌐 What Is My IP</a>
-        <a href="https://calculator.example.com" class="btn btn-secondary">🧮 Calculators</a>
-        <a href="https://phonenumbergen.example.com" class="btn btn-secondary">📞 Phone Number Generator</a>
+        <a href="https://boring-sites-wordunscrambler.vercel.app" class="btn btn-secondary">🔤 Word Unscrambler</a>
+        <a href="https://boring-sites-sleep-calculator.vercel.app" class="btn btn-secondary">😴 Sleep Calculator</a>
+        <a href="https://boring-sites-whatismyip.vercel.app" class="btn btn-secondary">🌐 What Is My IP</a>
+        <a href="https://boring-sites-calculator-collection.vercel.app" class="btn btn-secondary">🧮 Calculators</a>
+        <a href="https://boring-sites-phone-number-generator.vercel.app" class="btn btn-secondary">📞 Phone Number Generator</a>
       </div>
     </div>
   </section>

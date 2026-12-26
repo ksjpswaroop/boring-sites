@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://whatismyip.example.com/sitemap-index.xml
+Sitemap: https://boring-sites-whatismyip.vercel.app/sitemap-index.xml

@@ -5,7 +5,7 @@ import { calculators, getByCategory, getPopular } from '../data/calculators';
 
 const siteName = 'Calculator Collection';
 const description = '20+ free online calculators: mortgage, BMI, tip, GPA, calorie, retirement, and more. No signup, no fluff, no ads between results.';
-const url = 'https://calculator.example.com';
+const url = (Astro.site?.toString() ?? 'https://boring-sites-calculator-collection.vercel.app/').replace(/\/$/, '');
 
 const byCategory = getByCategory();
 const popular = getPopular();
@@ -94,11 +94,11 @@ const totalCount = calculators.length;
         Small, fast, useful tools. No login. No fluff.
       </p>
       <div class="mt-6 flex flex-wrap justify-center gap-3 text-sm">
-        <a href="https://wordunscrambler.example.com" class="btn btn-secondary">🔤 Word Unscrambler</a>
-        <a href="https://sleepcalculator.example.com" class="btn btn-secondary">😴 Sleep Calculator</a>
-        <a href="https://whatismyip.example.com" class="btn btn-secondary">🌐 What Is My IP</a>
-        <a href="https://phonenumbergen.example.com" class="btn btn-secondary">📞 Phone Number Generator</a>
-        <a href="https://dragonbornnames.example.com" class="btn btn-secondary">🐉 Dragonborn Names</a>
+        <a href="https://boring-sites-wordunscrambler.vercel.app" class="btn btn-secondary">🔤 Word Unscrambler</a>
+        <a href="https://boring-sites-sleep-calculator.vercel.app" class="btn btn-secondary">😴 Sleep Calculator</a>
+        <a href="https://boring-sites-whatismyip.vercel.app" class="btn btn-secondary">🌐 What Is My IP</a>
+        <a href="https://boring-sites-phone-number-generator.vercel.app" class="btn btn-secondary">📞 Phone Number Generator</a>
+        <a href="https://boring-sites-dragonborn.vercel.app" class="btn btn-secondary">🐉 Dragonborn Names</a>
       </div>
     </div>
   </section>

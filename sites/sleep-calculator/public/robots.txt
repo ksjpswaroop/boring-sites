@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sleepcalculator.example.com/sitemap-index.xml
+Sitemap: https://boring-sites-sleep-calculator.vercel.app/sitemap-index.xml

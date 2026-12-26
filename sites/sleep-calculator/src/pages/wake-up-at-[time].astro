@@ -1,0 +1,53 @@
+---
+/**
+ * Per-wake-time landing pages, e.g. /wake-up-at-0700.
+ *
+ * The homepage links to these pages (see src/pages/index.astro `wakeTimes`)
+ * but no route existed for them, so every link returned 404 on the live
+ * site. This page pre-renders one static page per wake time in
+ * getStaticPaths, using the same cycle math as src/lib/cycle.ts
+ * (90-minute cycles + 14 minutes to fall asleep, 3–6 cycles, matching
+ * the live calculator UI and docs/features.md F8).
+ */
+import Layout from '@boring-sites/design/Layout.astro';
+import Disclaimer from '../components/Disclaimer.astro';
+import { getBedtimesForWakeTime } from '../lib/cycle';
+
+export function getStaticPaths() {
+  const wakeTimes = ['06:00', '06:30', '07:00', '07:30', '08:00', '08:30', '09:00'];
+  return wakeTimes.map((t) => ({ params: { time: t.replace(':', '') }, props: { wakeTime: t } }));
+}
+
+const { wakeTime } = Astro.props;
+const bedtimes = getBedtimesForWakeTime(wakeTime, 14, 3, 6);
+const siteName = 'Sleep Calculator';
+---
+<Layout
+  title={`Best bedtime if you wake up at ${wakeTime} — Sleep Calculator`}
+  description={`Wake up at ${wakeTime}? These are the best bedtimes based on 90-minute sleep cycles, plus 14 minutes to fall asleep. Free, no signup.`}
+  siteName={siteName}
+  customDisclaimer="Estimates only — not medical advice."
+>
+  <Disclaimer text="Estimates only — not medical advice. Consult a healthcare professional for sleep concerns." />
+  <section class="container-wide py-12 sm:py-16">
+    <div class="mx-auto max-w-3xl text-center">
+      <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Best bedtime for waking up at {wakeTime}</h1>
+      <p class="mt-3 text-lg text-neutral-600 dark:text-neutral-400">
+        Based on <strong>90-minute sleep cycles</strong> plus <strong>14 minutes</strong> to fall asleep.
+      </p>
+    </div>
+    <ul class="mx-auto mt-8 grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-2">
+      {bedtimes.map((b) => (
+        <li class="flex items-center justify-between rounded-md border border-neutral-200 bg-white px-4 py-3 dark:border-neutral-800 dark:bg-neutral-900">
+          <div>
+            <p class="text-2xl font-bold tracking-tight">{b.time}</p>
+            <p class="text-xs text-neutral-500">{b.label} of sleep</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="mx-auto mt-8 max-w-3xl text-center text-sm text-neutral-600 dark:text-neutral-400">
+      <a href="/" class="underline">Use the full calculator</a> to try a different wake time, or a bedtime instead.
+    </p>
+  </section>
+</Layout>

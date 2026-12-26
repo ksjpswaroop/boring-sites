@@ -1,42 +1,26 @@
 ---
 /**
- * Contact page. Email + (optional) form.
+ * Contact page. GitHub issues is the working contact route;
+ * there is no monitored mailbox for these sites yet.
  */
 export interface Props {
   siteName: string;
-  contactEmail: string;
-  showForm?: boolean;
+  contactUrl?: string;
 }
 
-const { siteName, contactEmail, showForm = true } = Astro.props;
+const { siteName, contactUrl = 'https://github.com/ksjpswaroop/boring-sites/issues' } = Astro.props;
 ---
+
 <article class="container-prose py-12">
   <h1 class="text-4xl font-bold">Contact</h1>
   <p class="mt-4 text-neutral-600 dark:text-neutral-400">
-    The fastest way to reach us is email. We read every message.
+    The fastest way to reach us about {siteName} is a GitHub issue. Bug reports,
+    corrections, and feature requests are all welcome there.
   </p>
 
   <p class="mt-6 text-lg">
-    <a href={`mailto:${contactEmail}`} class="font-medium text-primary-600 hover:underline dark:text-primary-400">
-      {contactEmail}
+    <a href={contactUrl} class="font-medium text-primary-600 hover:underline dark:text-primary-400">
+      Open an issue on GitHub
     </a>
   </p>
-
-  {showForm && (
-    <form class="mt-8 space-y-4" action={`mailto:${contactEmail}`} method="post" enctype="text/plain">
-      <div>
-        <label for="name" class="block text-sm font-medium">Name</label>
-        <input type="text" id="name" name="name" class="mt-1 block w-full rounded-md border border-neutral-300 bg-white px-3 py-2 dark:border-neutral-700 dark:bg-neutral-900" />
-      </div>
-      <div>
-        <label for="email" class="block text-sm font-medium">Email</label>
-        <input type="email" id="email" name="email" required class="mt-1 block w-full rounded-md border border-neutral-300 bg-white px-3 py-2 dark:border-neutral-700 dark:bg-neutral-900" />
-      </div>
-      <div>
-        <label for="message" class="block text-sm font-medium">Message</label>
-        <textarea id="message" name="message" rows={6} required class="mt-1 block w-full rounded-md border border-neutral-300 bg-white px-3 py-2 dark:border-neutral-700 dark:bg-neutral-900"></textarea>
-      </div>
-      <button type="submit" class="btn btn-primary">Send</button>
-    </form>
-  )}
 </article>
