@@ -22,7 +22,7 @@ if (!calc) {
 
 const related = getRelated(slug!);
 const siteName = 'Calculator Collection';
-const url = `https://calculator.example.com/calc/${slug}`;
+const url = new URL(`/calc/${slug}`, Astro.site ?? 'https://boring-sites-calculator-collection.vercel.app').toString();
 ---
 <Layout
   title={`${calc.title} — Free Online Calculator`}

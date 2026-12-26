@@ -1,5 +1,6 @@
 ---
 import LexJoltLayout from '../layouts/LexJoltLayout.astro';
+import { brand } from '../config/brand';
 import DailyJolt from '../components/DailyJolt.astro';
 
 const description = "Play Daily Jolt: today's free UTC word challenge with local streaks and shareable results.";
@@ -11,7 +12,7 @@ const description = "Play Daily Jolt: today's free UTC word challenge with local
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     name: 'Daily Jolt',
-    url: 'https://lexjolt.com/daily',
+    url: `${brand.origin}/daily`,
     description,
     applicationCategory: 'GameApplication',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },

@@ -4,7 +4,9 @@ import sitemap from '@astrojs/sitemap';
 import AstroPWA from '@vite-pwa/astro';
 
 export default defineConfig({
-  site: 'https://sleepcalculator.example.com',
+  // Canonicals, og:url and the sitemap are built from this. Default is the current
+  // Vercel URL; set PUBLIC_SITE_URL when a custom domain lands instead of editing code.
+  site: process.env.PUBLIC_SITE_URL ?? 'https://boring-sites-sleep-calculator.vercel.app',
   output: 'static',
   integrations: [
     tailwind({ applyBaseStyles: false }),

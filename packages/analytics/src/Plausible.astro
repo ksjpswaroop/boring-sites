@@ -1,14 +1,17 @@
 ---
 /**
- * Plausible Analytics include.
- * Self-host or use Plausible Cloud; set PLAUSIBLE_DOMAIN in env.
+ * Plausible Analytics include, env-gated.
  *
- * Cookieless, GDPR-compliant, no IP storage. Used across the portfolio.
+ * Renders the script only when PUBLIC_PLAUSIBLE_DOMAIN is set for the
+ * deployment. Without it the script would load with no data-domain and
+ * collect nothing, so it is omitted entirely. The window.plausible
+ * event helper below stays defined either way, so event calls in
+ * components are harmless no-ops when Plausible is off.
  */
 const domain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
 const src = import.meta.env.PUBLIC_PLAUSIBLE_SRC ?? 'https://plausible.io';
 ---
-{src && (
+{domain && (
   <script defer data-domain={domain} src={`${src}/js/script.js`}></script>
 )}
 <script is:inline>

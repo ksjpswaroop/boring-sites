@@ -1,5 +1,6 @@
 ---
 import LexJoltLayout from '../layouts/LexJoltLayout.astro';
+import { brand } from '../config/brand';
 import Generator from '../components/Generator.astro';
 
 const description = 'Enter scrambled letters to find valid English words instantly. Tap a result to learn its pronunciation, part of speech, meaning and usage.';
@@ -11,7 +12,7 @@ const description = 'Enter scrambled letters to find valid English words instant
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     name: 'Word Unscrambler',
-    url: 'https://lexjolt.com/word-unscrambler',
+    url: `${brand.origin}/word-unscrambler`,
     description,
     applicationCategory: 'UtilityApplication',
     operatingSystem: 'Any',

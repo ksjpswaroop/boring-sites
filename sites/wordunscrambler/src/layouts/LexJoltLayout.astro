@@ -69,6 +69,9 @@ const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
       })();
     </script>
     {plausibleDomain && <Plausible />}
+    <!-- Vercel Web Analytics: counts visits once enabled per project in the
+         Vercel dashboard (Project > Analytics > Enable). Inert until then. -->
+    <script defer src="/_vercel/insights/script.js"></script>
     {jsonLd && (
       <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     )}

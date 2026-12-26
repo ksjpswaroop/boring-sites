@@ -1,8 +1,10 @@
 export const brand = {
   name: 'LexJolt',
-  domain: 'lexjolt.com',
-  origin: 'https://lexjolt.com',
-  email: 'hello@lexjolt.com',
+  // Default is the current Vercel URL; set PUBLIC_SITE_URL when a custom
+  // domain lands instead of editing code.
+  domain: 'boring-sites-wordunscrambler.vercel.app',
+  origin: import.meta.env.PUBLIC_SITE_URL ?? 'https://boring-sites-wordunscrambler.vercel.app',
+  contactUrl: 'https://github.com/ksjpswaroop/boring-sites/issues',
   tagline: 'Find it. Learn it. Play it.',
   description: 'Free word tools and games. No signup. No paywall.',
   heroDescription:

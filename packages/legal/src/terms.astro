@@ -4,12 +4,11 @@
  */
 export interface Props {
   siteName: string;
-  siteUrl: string;
-  contactEmail: string;
+  contactUrl?: string;
   customClause?: string; // e.g. "Do not use generated phone numbers for fraud."
 }
 
-const { siteName, siteUrl, contactEmail, customClause } = Astro.props;
+const { siteName, contactUrl = 'https://github.com/ksjpswaroop/boring-sites/issues', customClause } = Astro.props;
 const lastUpdated = '2026-08-18';
 ---
 <article class="container-prose py-12">
@@ -44,6 +43,6 @@ const lastUpdated = '2026-08-18';
     <p>These terms are governed by the laws of the operator's jurisdiction. Disputes will be resolved in the operator's local courts.</p>
 
     <h2>Contact</h2>
-    <p>Questions? Email us at <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p>
+    <p>Questions? Open an issue at <a href={contactUrl}>GitHub issues</a>.</p>
   </div>
 </article>

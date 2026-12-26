@@ -27,25 +27,25 @@ const siteName = 'What Is My IP';
         By default, nothing. Specifically:
       </p>
       <ul>
-        <li><strong>No server logs.</strong> We use Vercel Edge Functions, which do not write access logs by default. We have not enabled Vercel Web Analytics (it would log IPs).</li>
+        <li><strong>No server logs of your IP.</strong> We use Vercel Edge Functions. When Vercel Web Analytics is enabled for this project, it counts visits in aggregate; it does not give us your IP address.</li>
         <li><strong>No database.</strong> There is no database, period.</li>
         <li><strong>No cookies.</strong> This site sets no cookies.</li>
-        <li><strong>No third-party trackers.</strong> We use Plausible Analytics, which is cookieless and does not store personal data. We do not use Google Analytics, Facebook Pixel, or any other tracker that would log your IP.</li>
+        <li><strong>No third-party trackers.</strong> When analytics is enabled, it is cookieless aggregate counting (Vercel Web Analytics, and Plausible if configured) that does not store personal data. We do not use Google Analytics, Facebook Pixel, or any other tracker that would log your IP.</li>
       </ul>
 
       <h2>What we do (so the site works)</h2>
       <ul>
         <li><strong>Display your IP</strong> — read from the <code>x-forwarded-for</code> header set by Vercel, then rendered into the HTML. The IP lives only in the response we send back to you.</li>
-        <li><strong>Count visits</strong> via Plausible. Plausible sees your request, counts it, and forgets it. It does not store IPs.</li>
-        <li><strong>Show ads</strong> via Google AdSense. AdSense may set cookies for ad personalization. You can opt out at <a href="https://www.google.com/settings/ads">Google Ads Settings</a>.</li>
+        <li><strong>Count visits in aggregate</strong> when analytics is enabled. The count does not store IPs.</li>
+        <li><strong>Show ads in future.</strong> No ads are shown today. If an ad network is added, this policy will be updated first and its cookies disclosed here.</li>
       </ul>
 
       <h2>What we don't do (and how you can verify)</h2>
       <ul>
         <li><strong>Don't log IPs</strong> — verifiable by reading the source code. The IP echo endpoint at <code>/api/ip</code> reads the header and returns the IP as JSON. Nothing else. No logging. No database write.</li>
-        <li><strong>Don't store analytics IP data</strong> — verifiable by reading Plausible's data policy. They do not log IPs.</li>
+        <li><strong>Don't store analytics IP data</strong> — aggregate analytics only, when enabled.</li>
         <li><strong>Don't use Google Analytics</strong> — verifiable by viewing the page source. There is no GA snippet.</li>
-        <li><strong>Don't use advertising trackers beyond AdSense</strong> — verifiable by viewing the page source and the network tab.</li>
+        <li><strong>Don't use advertising trackers</strong> — verifiable by viewing the page source and the network tab. No ad network code is present today.</li>
       </ul>
 
       <h2>Your rights</h2>
@@ -68,7 +68,7 @@ const siteName = 'What Is My IP';
 
       <h2>Contact</h2>
       <p>
-        Questions? Email us at <a href="mailto:hello@whatismyip.example.com">hello@whatismyip.example.com</a>.
+        Questions? Open an issue at <a href="https://github.com/ksjpswaroop/boring-sites/issues">GitHub issues</a>.
       </p>
     </div>
   </article>

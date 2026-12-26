@@ -93,8 +93,11 @@ const headerHomeHref = siteUrl ?? '/';
     <link rel="preconnect" href="https://rsms.me/" />
     <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
 
-    <!-- Plausible analytics (set site domain via env) -->
+    <!-- Plausible analytics, only when PUBLIC_PLAUSIBLE_DOMAIN is set -->
     <Plausible />
+    <!-- Vercel Web Analytics: counts visits once enabled per project in the
+         Vercel dashboard (Project > Analytics > Enable). Inert until then. -->
+    <script defer src="/_vercel/insights/script.js"></script>
 
     <!-- JSON-LD structured data -->
     {jsonLd && (

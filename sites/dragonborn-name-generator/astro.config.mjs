@@ -6,7 +6,9 @@ import sitemap from '@astrojs/sitemap';
 // For the full boring-sites stack rationale, see ../../../strategy/tech-stack.md
 
 export default defineConfig({
-  site: 'https://dragonbornnames.example.com',
+  // Canonicals, og:url and the sitemap are built from this. Default is the current
+  // Vercel URL; set PUBLIC_SITE_URL when a custom domain lands instead of editing code.
+  site: process.env.PUBLIC_SITE_URL ?? 'https://boring-sites-dragonborn.vercel.app',
   output: 'static',
   integrations: [
     tailwind({ applyBaseStyles: false }),

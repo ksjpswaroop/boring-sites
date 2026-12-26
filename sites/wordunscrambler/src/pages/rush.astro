@@ -1,7 +1,8 @@
 ---
 import LexJoltLayout from '../layouts/LexJoltLayout.astro';
+import { brand } from '../config/brand';
 ---
-<LexJoltLayout title="Anagram Rush moved" description="The Anagram Rush route has moved to /anagram-rush." canonical="https://lexjolt.com/anagram-rush" noindex>
+<LexJoltLayout title="Anagram Rush moved" description="The Anagram Rush route has moved to /anagram-rush." canonical={`${brand.origin}/anagram-rush`} noindex>
   <section class="lexjolt-shell lexjolt-section">
     <div class="lexjolt-card max-w-xl">
       <h1 class="text-3xl font-bold">Anagram Rush moved</h1>
