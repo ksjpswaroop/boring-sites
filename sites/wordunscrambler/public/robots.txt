@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://boring-sites-wordunscrambler.vercel.app/sitemap-index.xml
+Sitemap: https://words.boringtoolbox.com/sitemap-index.xml

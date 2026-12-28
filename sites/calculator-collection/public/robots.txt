@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://boring-sites-calculator-collection.vercel.app/sitemap-index.xml
+Sitemap: https://calc.boringtoolbox.com/sitemap-index.xml
