@@ -1,10 +1,13 @@
 # Measurement and domains
 
-Status as of 2026-12-26: all six tools serve from Vercel subdomains, no
-custom domains, no ads, and analytics was collecting nothing (the Plausible
-script rendered without a `data-domain`). This branch fixes the code side.
-The dashboard and purchase steps below still need Swaroop's approval; nothing
-here is deployed until the branch is merged and redeployed.
+Status as of 2026-12-28: boringtoolbox.com is registered at Porkbun
+(expires 2027-12-26). All six subdomains (ip, sleep, words, calc,
+phone, dragonborn) are added to their Vercel projects, Porkbun CNAMEs are
+created, and `PUBLIC_SITE_URL` is set per project to its
+`https://<sub>.boringtoolbox.com` value. This commit updates each site's
+robots.txt sitemap line to its boringtoolbox.com host and triggers the
+redeploys that apply the env vars. Still pending: enabling Web Analytics
+per project and Search Console domain verification with sitemap submission.
 
 ## Current default URLs (baked into astro.config as fallbacks)
 

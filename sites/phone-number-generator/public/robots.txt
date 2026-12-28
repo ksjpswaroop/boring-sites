@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://boring-sites-phone-number-generator.vercel.app/sitemap-index.xml
+Sitemap: https://phone.boringtoolbox.com/sitemap-index.xml
