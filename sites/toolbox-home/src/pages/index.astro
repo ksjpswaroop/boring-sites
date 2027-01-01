@@ -1,0 +1,120 @@
+---
+import Layout from '@boring-sites/design/Layout.astro';
+
+const siteName = 'Boring Toolbox';
+const description =
+  'Six small, free, no-signup tools: what is my IP, sleep calculator, word unscrambler, calculators, phone number generator, and dragonborn names. Boring on purpose.';
+const url = (Astro.site?.toString() ?? 'https://boringtoolbox.com/').replace(/\/$/, '');
+
+const tools = [
+  {
+    emoji: '🌐',
+    name: 'What Is My IP',
+    href: 'https://ip.boringtoolbox.com',
+    host: 'ip.boringtoolbox.com',
+    blurb: 'See your public IP address instantly, the moment the page loads.',
+  },
+  {
+    emoji: '😴',
+    name: 'Sleep Calculator',
+    href: 'https://sleep.boringtoolbox.com',
+    host: 'sleep.boringtoolbox.com',
+    blurb: 'Find the best bedtime or wake time based on 90-minute sleep cycles.',
+  },
+  {
+    emoji: '🔤',
+    name: 'LexJolt Word Finder',
+    href: 'https://words.boringtoolbox.com',
+    host: 'words.boringtoolbox.com',
+    blurb: 'Word finder, unscrambler, and anagram games. Instant local solving, no paywall.',
+  },
+  {
+    emoji: '🧮',
+    name: 'Calculator Collection',
+    href: 'https://calc.boringtoolbox.com',
+    host: 'calc.boringtoolbox.com',
+    blurb: '20+ free calculators: mortgage, BMI, tip, GPA, calorie, retirement, and more.',
+  },
+  {
+    emoji: '📞',
+    name: 'Phone Number Generator',
+    href: 'https://phone.boringtoolbox.com',
+    host: 'phone.boringtoolbox.com',
+    blurb: 'Random valid-format numbers for testing, screenshots, and design mocks.',
+  },
+  {
+    emoji: '🐉',
+    name: 'Dragonborn Names',
+    href: 'https://dragonborn.boringtoolbox.com',
+    host: 'dragonborn.boringtoolbox.com',
+    blurb: 'Name generator for D&D 5e, Skyrim, and Pathfinder. Pick a race, get 10 names.',
+  },
+];
+---
+
+<Layout
+  title="Free, No-Signup Tools"
+  description={description}
+  siteName={siteName}
+  nav={[
+    { label: 'Tools', href: '#tools' },
+    { label: 'About', href: '/about' },
+  ]}
+  jsonLd={{
+    type: 'WebSite',
+    data: {
+      name: siteName,
+      description,
+      url,
+    },
+  }}
+>
+  <section class="container-wide py-14 sm:py-20">
+    <div class="mx-auto max-w-3xl text-center">
+      <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Boring tools. No signup. No fluff.</h1>
+      <p class="mt-4 text-lg text-neutral-600 dark:text-neutral-400">
+        Six small utilities that do one job each, load fast, and get out of your way.
+        Free, with no account and no paywall between you and the answer.
+      </p>
+    </div>
+  </section>
+
+  <section id="tools" class="container-wide pb-16">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {tools.map((tool) => (
+        <a
+          href={tool.href}
+          class="card group block transition-transform hover:scale-[1.02]"
+        >
+          <p class="text-3xl" aria-hidden="true">{tool.emoji}</p>
+          <h2 class="mt-3 text-xl font-bold group-hover:underline">{tool.name}</h2>
+          <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">{tool.blurb}</p>
+          <p class="mt-4 text-sm font-medium text-primary-600 dark:text-primary-400">
+            {tool.host} →
+          </p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="border-t border-neutral-200 bg-neutral-50 py-16 dark:border-neutral-800 dark:bg-neutral-900/50">
+    <div class="container-wide">
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-3xl font-bold">Why boring?</h2>
+        <div class="prose mt-6 dark:prose-invert">
+          <p>
+            Most utility sites bury a one-line answer under popups, signup walls, and
+            ads between you and the result. These tools do the opposite: one page, one
+            job, answer first.
+          </p>
+          <p>
+            Each tool lives on its own subdomain, runs in your browser where it can, and
+            is part of the open-source
+            <a href="https://github.com/ksjpswaroop/boring-sites">boring-sites</a> portfolio.
+            Bookmark the one you need, or bookmark this page and pick from the toolbox.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

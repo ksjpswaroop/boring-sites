@@ -1,0 +1,27 @@
+---
+import Layout from '@boring-sites/design/Layout.astro';
+const siteName = 'Boring Toolbox';
+---
+
+<Layout title="About" description="About Boring Toolbox and its six free tools." siteName={siteName}>
+  <article class="container-prose py-12">
+    <h1 class="text-4xl font-bold">About</h1>
+    <div class="prose mt-8 dark:prose-invert">
+      <p>
+        <strong>Boring Toolbox</strong> is the front door to six small, free, no-signup
+        tools, each on its own subdomain: What Is My IP, Sleep Calculator, LexJolt Word
+        Finder, Calculator Collection, Phone Number Generator, and Dragonborn Names.
+      </p>
+      <p>
+        The idea is simple: a utility should answer the question and get out of the way.
+        No account, no paywall, no fluff between you and the result.
+      </p>
+      <h2>Open source</h2>
+      <p>
+        The full source is on
+        <a href="https://github.com/ksjpswaroop/boring-sites">GitHub</a> as the
+        boring-sites portfolio.
+      </p>
+    </div>
+  </article>
+</Layout>

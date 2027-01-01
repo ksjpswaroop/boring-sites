@@ -1,0 +1,12 @@
+---
+import Layout from '@boring-sites/design/Layout.astro';
+import Terms from '@boring-sites/legal/terms.astro';
+const siteName = 'Boring Toolbox';
+---
+
+<Layout title="Terms of Service" description="Terms of service for Boring Toolbox." siteName={siteName}>
+  <Terms
+    siteName={siteName}
+    customClause="Each tool on its subdomain has its own terms and disclaimers. Results from the tools are estimates for general information, not professional advice."
+  />
+</Layout>
